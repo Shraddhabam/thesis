@@ -15,7 +15,7 @@ app = Flask(__name__)
 SECRET_KEY = b'your16bytekey123'
 DB_FILE = 'patients.db'
 PNG_IMAGE = "new_patient.png"         # <-- Drop your PNG here
-JPG_IMAGE = "default_patient.jpg"     # <-- Will be created automatically
+JPG_IMAGE = "sheetal.jpg"     # <-- Will be created automatically
 
 # ------------------------- PNG → JPG Auto-Conversion -------------------------
 if os.path.exists(PNG_IMAGE):
@@ -23,7 +23,7 @@ if os.path.exists(PNG_IMAGE):
         img = Image.open(PNG_IMAGE)
         rgb_img = img.convert("RGB")   # Convert PNG to RGB mode for JPG
         rgb_img.save(JPG_IMAGE)
-        print("[INFO] PNG converted to default_patient.jpg automatically")
+        print("[INFO] PNG converted to sheetal.jpg automatically")
     except Exception as e:
         print(f"[ERROR] Could not convert PNG to JPG: {e}")
 
@@ -56,9 +56,9 @@ def decrypt_data(enc_data: bytes) -> bytes:
 
 # ------------------------- Auto Register Default Patient -------------------------
 def auto_register_patient():
-    """Registers the default JPG patient when the server starts (if not already registered)."""
+    """Registers sheetal JPG patient when the server starts (if not already registered)."""
     if not os.path.exists(JPG_IMAGE):
-        print("[WARN] No default_patient.jpg found. Skipping auto-registration.")
+        print("[WARN] No sheetal.jpg found. Skipping auto-registration.")
         return
 
     try:
@@ -81,11 +81,11 @@ def auto_register_patient():
 
         if not exists:
             c.execute('INSERT INTO patients (name, encrypted_face_encoding) VALUES (?, ?)',
-                      ("Default Patient", encrypted_encoding))
+                      ("sheetal", encrypted_encoding))
             conn.commit()
-            print("[INFO] Default patient registered successfully.")
+            print("[INFO] sheetal  registered successfully.")
         else:
-            print("[INFO] Default patient already registered.")
+            print("[INFO] sheetal already registered.")
 
         conn.close()
     except Exception as e:
@@ -96,7 +96,7 @@ def auto_register_patient():
 def index():
     return jsonify({
         'message': 'Welcome to the AI Facial Recognition API!',
-        'registered_patient': 'Default Patient (auto-registered)',
+        'registered_patient': 'sheetal (auto-registered)',
         'instructions': {
             'POST /register': 'Register a new patient',
             'POST /identify': 'Identify a patient using facial image'
